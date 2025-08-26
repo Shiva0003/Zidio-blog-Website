@@ -1,0 +1,270 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ExcelViz Pro - Transform Your Data Into Insights | Developed by Shivam Verma</title>
+    <meta name="description" content="Advanced data analytics platform showcasing comprehensive Excel data visualization capabilities, interactive charts, and business intelligence features for modern data-driven decision making.">
+
+    <link rel="stylesheet" href="style.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+    <!-- Header -->
+    <header class="header">
+        <nav class="nav container">
+            <div class="nav__brand">
+                <h2>ExcelViz Pro</h2>
+                <span>Data Analytics Platform</span>
+            </div>
+            <ul class="nav__menu">
+                <li><a href="#dashboard" class="nav__link active">Dashboard</a></li>
+                <li><a href="#analytics" class="nav__link">Analytics</a></li>
+                <li><a href="#about" class="nav__link">About</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero" id="dashboard">
+        <div class="container">
+            <div class="hero__content">
+                <h1>Transform Your Data Into Actionable Insights</h1>
+                <p class="hero__subtitle">Developed by Shivam Verma</p>
+                <p class="hero__description">
+                    Advanced data analytics platform showcasing comprehensive Excel data visualization capabilities, 
+                    interactive charts, and business intelligence features for modern data-driven decision making.
+                </p>
+                <button class="btn btn--primary btn--lg" onclick="scrollToSection('upload-section')">
+                    Get Started
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Dashboard Section -->
+    <section class="dashboard" id="upload-section">
+        <div class="container">
+            <h2 class="section__title">Upload & Analyze Your Data</h2>
+
+            <!-- Upload Area -->
+            <div class="upload-area">
+                <div class="upload-box" onclick="simulateUpload()">
+                    <div class="upload-icon">📊</div>
+                    <h3>Click to upload your Excel file for analysis</h3>
+                    <p>Supports .xlsx, .xls, and .csv files (Max 10MB)</p>
+                    <button class="btn btn--primary">Choose Files</button>
+                </div>
+
+                <div id="uploadSuccess" class="upload-success hidden">
+                    <div class="status status--success">
+                        File uploaded successfully!
+                    </div>
+                </div>
+            </div>
+
+            <!-- KPI Section -->
+            <div class="kpi-section">
+                <div class="kpi-grid">
+                    <div class="kpi-card">
+                        <h3>Total Records</h3>
+                        <div class="kpi-value">25,847</div>
+                        <div class="kpi-change positive">+12.5%</div>
+                    </div>
+                    <div class="kpi-card">
+                        <h3>Revenue</h3>
+                        <div class="kpi-value">₹8,13,000</div>
+                        <div class="kpi-change positive">+8.2%</div>
+                    </div>
+                    <div class="kpi-card">
+                        <h3>Data Points</h3>
+                        <div class="kpi-value">156,234</div>
+                        <div class="kpi-change neutral">+0.8%</div>
+                    </div>
+                    <div class="kpi-card">
+                        <h3>Categories</h3>
+                        <div class="kpi-value">12</div>
+                        <div class="kpi-change positive">+2</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Charts Section -->
+            <div class="charts-section">
+                <div class="charts-grid">
+                    <div class="chart-container">
+                        <h3>Monthly Sales Performance</h3>
+                        <div class="chart-wrapper">
+                            <canvas id="salesChart"></canvas>
+                        </div>
+                    </div>
+
+                    <div class="chart-container">
+                        <h3>Product Categories Distribution</h3>
+                        <div class="chart-wrapper">
+                            <canvas id="pieChart"></canvas>
+                        </div>
+                    </div>
+
+                    <div class="chart-container full-width">
+                        <h3>Quarterly Revenue Trends</h3>
+                        <div class="chart-wrapper">
+                            <canvas id="trendChart"></canvas>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Analytics Features Section -->
+    <section class="analytics" id="analytics">
+        <div class="container">
+            <h2 class="section__title">Advanced Analytics Features</h2>
+
+            <div class="features-grid">
+                <div class="feature-card">
+                    <div class="feature-icon">📈</div>
+                    <h3>Dynamic Visualizations</h3>
+                    <p>Dynamic visualizations with hover effects, tooltips, and drill-down capabilities for comprehensive data exploration.</p>
+                </div>
+
+                <div class="feature-card">
+                    <div class="feature-icon">⚡</div>
+                    <h3>Real-time Processing</h3>
+                    <p>Instant data analysis and visualization updates for real-time business intelligence and decision making.</p>
+                </div>
+
+                <div class="feature-card">
+                    <div class="feature-icon">🧮</div>
+                    <h3>Statistical Analysis</h3>
+                    <p>Comprehensive statistical computations including trends, correlations, and predictive analytics.</p>
+                </div>
+
+                <div class="feature-card">
+                    <div class="feature-icon">📤</div>
+                    <h3>Export Capabilities</h3>
+                    <p>Export your analysis and visualizations to PDF, PNG, Excel, and other popular formats.</p>
+                </div>
+
+                <div class="feature-card">
+                    <div class="feature-icon">🤖</div>
+                    <h3>AI-Powered Insights</h3>
+                    <p>AI-powered insights that automatically identify patterns, trends, and anomalies in your data.</p>
+                </div>
+
+                <div class="feature-card">
+                    <div class="feature-icon">🎛️</div>
+                    <h3>Custom Dashboards</h3>
+                    <p>Build personalized dashboards with drag-and-drop functionality and customizable layouts.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section class="about" id="about">
+        <div class="container">
+            <div class="about-content">
+                <div class="about-text">
+                    <h3>MCA Final Year Project - Data Analytics & Visualization Platform</h3>
+                    <p class="about-subtitle">Advanced Excel Analytics Platform</p>
+
+                    <p>This comprehensive Excel analytics platform demonstrates advanced data visualization and business intelligence capabilities. Built as part of Master of Computer Applications (MCA) final year project, it showcases modern web development techniques combined with powerful data analysis features.</p>
+
+                    <p>The platform transforms complex Excel data into intuitive, interactive visualizations that enable data-driven decision making for businesses and organizations.</p>
+
+                    <h4>Technologies Used</h4>
+                    <ul class="tech-list">
+                        <li>Node.js & Express.js</li>
+                        <li>MongoDB & Mongoose</li>
+                        <li>Chart.js</li>
+                        <li>HTML5 & CSS3</li>
+                        <li>JavaScript ES6+</li>
+                        <li>JWT Authentication</li>
+                    </ul>
+
+                    <div class="contact-info">
+                        <p><strong>Developer:</strong> Shivam Verma</p>
+                        <p><strong>Email:</strong> 📧 shivam.verma@email.com</p>
+                        <p><strong>Project:</strong> MCA Final Year</p>
+                    </div>
+                </div>
+
+                <div class="about-stats">
+                    <div class="stat-card">
+                        <div class="stat-number">100+</div>
+                        <div class="stat-label">Features</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-number">10K+</div>
+                        <div class="stat-label">Data Points</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Form -->
+    <section class="contact-section">
+        <div class="container">
+            <h2 class="section__title">Get In Touch</h2>
+            <form id="contactForm" class="contact-form">
+                <div class="form-group">
+                    <label for="name" class="form-label">Name</label>
+                    <input type="text" id="name" name="name" class="form-control" required>
+                </div>
+                <div class="form-group">
+                    <label for="email" class="form-label">Email</label>
+                    <input type="email" id="email" name="email" class="form-control" required>
+                </div>
+                <div class="form-group">
+                    <label for="subject" class="form-label">Subject</label>
+                    <input type="text" id="subject" name="subject" class="form-control" required>
+                </div>
+                <div class="form-group">
+                    <label for="message" class="form-label">Message</label>
+                    <textarea id="message" name="message" class="form-control" rows="5" required></textarea>
+                </div>
+                <button type="submit" class="btn btn--primary">Send Message</button>
+            </form>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-info">
+                    <h3>ExcelViz Pro</h3>
+                    <p>Advanced data analytics platform for Excel visualization and business intelligence.</p>
+                    <p>Developed by Shivam Verma as part of MCA Final Year Project.</p>
+                </div>
+
+                <div class="footer-links">
+                    <h4>Quick Links</h4>
+                    <ul>
+                        <li><a href="#dashboard">Dashboard</a></li>
+                        <li><a href="#analytics">Analytics</a></li>
+                        <li><a href="#about">About</a></li>
+                    </ul>
+                </div>
+
+                <div class="footer-contact">
+                    <h4>Contact</h4>
+                    <ul>
+                        <li><a href="mailto:shivam.verma@email.com">Email Support</a></li>
+                        <li><a href="#contact">Contact Form</a></li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="footer-bottom">
+                <p>&copy; 2024 ExcelViz Pro. Developed by Shivam Verma. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="app.js"></script>
+</body>
+</html>
